@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Spotted Clothing — eBay Description Maker (V2)</title>
+  <title>Spotted Clothing — eBay Basic Description Maker (V2)</title>
+
   <style>
     :root{
       --bg:#0b0b0c;
@@ -11,10 +12,6 @@
       --muted:#a7a7ad;
       --text:#f3f3f5;
       --line:#232329;
-      --accent:#ffffff;
-      --chip:#17171c;
-      --danger:#ff5a6a;
-      --ok:#56f39a;
       --shadow: 0 10px 30px rgba(0,0,0,.35);
       --radius: 18px;
     }
@@ -27,7 +24,6 @@
                   var(--bg);
       color:var(--text);
     }
-    a{color:inherit}
     .topbar{
       position:sticky; top:0; z-index:10;
       backdrop-filter: blur(10px);
@@ -41,7 +37,7 @@
     }
     .brand{
       display:flex; gap:12px; align-items:center;
-      font-weight:700;
+      font-weight:800;
       letter-spacing:.2px;
     }
     .dot{
@@ -49,12 +45,7 @@
       background: linear-gradient(135deg, #fff 0%, #9d9dff 100%);
       box-shadow: 0 0 0 4px rgba(255,255,255,.07);
     }
-    .sub{
-      font-weight:500;
-      color:var(--muted);
-      font-size:12px;
-      margin-top:2px;
-    }
+    .sub{font-weight:500;color:var(--muted);font-size:12px;margin-top:2px}
     .btn{
       border:1px solid var(--line);
       background: #0f0f12;
@@ -62,34 +53,15 @@
       padding:10px 12px;
       border-radius:12px;
       cursor:pointer;
-      font-weight:600;
+      font-weight:700;
       transition:.15s ease;
     }
     .btn:hover{transform: translateY(-1px); border-color:#2f2f37}
-    .btn.primary{
-      background: #ffffff;
-      color:#111114;
-      border-color:#ffffff;
-    }
-    .btn.danger{
-      background: transparent;
-      border-color: rgba(255,90,106,.35);
-      color: #ffd5da;
-    }
-    .wrap{
-      max-width:1200px;
-      margin:18px auto 40px;
-      padding:0 18px;
-    }
-    .grid{
-      display:grid;
-      grid-template-columns: 420px 1fr;
-      gap:16px;
-      align-items:start;
-    }
-    @media (max-width: 980px){
-      .grid{grid-template-columns: 1fr}
-    }
+    .btn.primary{background:#fff;color:#111114;border-color:#fff}
+    .btn.danger{background:transparent;border-color: rgba(255,90,106,.35); color:#ffd5da}
+    .wrap{max-width:1200px;margin:18px auto 40px;padding:0 18px}
+    .grid{display:grid;grid-template-columns: 430px 1fr;gap:16px;align-items:start}
+    @media (max-width:980px){ .grid{grid-template-columns:1fr} }
     .card{
       background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));
       border:1px solid var(--line);
@@ -97,75 +69,33 @@
       box-shadow: var(--shadow);
       overflow:hidden;
     }
-    .card-h{
-      padding:14px 16px;
-      border-bottom:1px solid var(--line);
-      display:flex; align-items:center; justify-content:space-between;
-      gap:10px;
-    }
-    .card-h h2{
-      margin:0;
-      font-size:14px;
-      letter-spacing:.2px;
-    }
+    .card-h{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .card-h h2{margin:0;font-size:14px;letter-spacing:.2px}
     .card-b{padding:14px 16px}
-    .row{display:grid; grid-template-columns: 1fr 1fr; gap:10px}
-    .row3{display:grid; grid-template-columns: 1fr 1fr 1fr; gap:10px}
-    .full{grid-column: 1 / -1}
-    label{
-      display:block;
-      font-size:12px;
-      color:var(--muted);
-      margin:0 0 6px;
-    }
-    input, select, textarea{
+    label{display:block;font-size:12px;color:var(--muted);margin:0 0 6px}
+    input, textarea{
       width:100%;
       padding:10px 11px;
       border-radius:12px;
-      background: #0f0f12;
+      background:#0f0f12;
       border:1px solid #26262e;
       color:var(--text);
       outline:none;
       font-size:13px;
     }
     textarea{min-height:92px; resize:vertical}
-    .hint{font-size:12px; color:var(--muted); margin-top:8px; line-height:1.4}
-    .chips{
-      display:flex; flex-wrap:wrap; gap:8px;
-    }
-    .chip{
-      background: var(--chip);
-      border:1px solid #24242b;
-      padding:6px 10px;
-      border-radius:999px;
-      font-size:12px;
-      color:#d9d9df;
-      cursor:pointer;
-      user-select:none;
-    }
-    .chip:hover{border-color:#30303a}
-    .split{
-      display:grid;
-      grid-template-columns: 1fr;
-      gap:16px;
-    }
-    .preview{
-      background:#fff;
-      border-radius: 14px;
-      border:1px solid rgba(0,0,0,.08);
-      overflow:hidden;
-      height: 560px;
-    }
-    .toolbar{
-      display:flex; gap:10px; flex-wrap:wrap;
-    }
-    .status{
-      font-size:12px;
-      color: var(--muted);
-    }
-    .ok{color: var(--ok)}
-    .bad{color: var(--danger)}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .full{grid-column:1/-1}
+    .hint{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.4}
     .mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}
+    .preview{
+      background:#fff;border-radius:14px;border:1px solid rgba(0,0,0,.08);
+      overflow:hidden;height:560px;
+    }
+    .status{font-size:12px;color:var(--muted)}
+    .ok{color:#56f39a}
+    .bad{color:#ff5a6a}
+    .toolbar{display:flex;gap:10px;flex-wrap:wrap}
   </style>
 </head>
 
@@ -174,11 +104,11 @@
     <div class="topbar-inner">
       <div>
         <div class="brand"><span class="dot"></span> Spotted Clothing — eBay Description Maker</div>
-        <div class="sub">V2 generator (clean output HTML for eBay listings)</div>
+        <div class="sub">V2 (keeps your current template + typeable brand + fixed 4th image)</div>
       </div>
       <div class="toolbar">
         <button class="btn primary" id="btnCopy">Copy HTML</button>
-        <button class="btn" id="btnDownload">Download HTML (.txt)</button>
+        <button class="btn" id="btnDownload">Download (.txt)</button>
         <button class="btn danger" id="btnReset">Reset</button>
       </div>
     </div>
@@ -189,112 +119,93 @@
       <!-- LEFT: Inputs -->
       <div class="card">
         <div class="card-h">
-          <h2>Listing details</h2>
+          <h2>Inputs</h2>
           <div class="status" id="status">Ready</div>
         </div>
         <div class="card-b">
           <div class="row">
             <div class="full">
-              <label>Listing Title</label>
-              <input id="title" placeholder="e.g., Columbia Men's Fleece Jacket — Size L" />
+              <label>Listing Title (goes in H1)</label>
+              <input id="title" placeholder="Fox Racing x Honda Men's Heather Grey Hoodie (S03)" />
             </div>
 
             <div>
-              <label>Brand</label>
-              <select id="brand">
-                <option value="">Select…</option>
-                <option>Adidas</option>
-                <option>Banana Republic</option>
-                <option>Billabong</option>
-                <option>Carhartt</option>
-                <option>Champion</option>
-                <option>Columbia</option>
-                <option>DC Shoes</option>
-                <option>Dickies</option>
-                <option>Eddie Bauer</option>
-                <option>G-Star</option>
-                <option>Harley-Davidson</option>
-                <option>Hugo Boss</option>
-                <option>Levi's</option>
-                <option>Nautica</option>
-                <option>New Era</option>
-                <option>O'Neill</option>
-                <option>Ralph Lauren</option>
-                <option>Reebok</option>
-                <option>Superdry</option>
-                <option>Timberland</option>
-                <option>Tommy Hilfiger</option>
-                <option>Tommy Bahama</option>
-                <option>Urban Outfitters</option>
-                <option>Vans</option>
-                <option>Wrangler</option>
-              </select>
+              <label>Brand (typeable)</label>
+              <input id="brandName" list="brandList" placeholder="Start typing… (e.g., Fox Racing)" />
+              <datalist id="brandList">
+                <option value="Adidas"></option>
+                <option value="Banana Republic"></option>
+                <option value="Carhartt"></option>
+                <option value="Champion"></option>
+                <option value="Columbia"></option>
+                <option value="Dickies"></option>
+                <option value="Eddie Bauer"></option>
+                <option value="Fox Racing"></option>
+                <option value="Harley-Davidson"></option>
+                <option value="Levi's"></option>
+                <option value="Nautica"></option>
+                <option value="Ralph Lauren"></option>
+                <option value="Superdry"></option>
+                <option value="Timberland"></option>
+                <option value="Tommy Hilfiger"></option>
+                <option value="Tommy Bahama"></option>
+                <option value="Vans"></option>
+                <option value="Wrangler"></option>
+              </datalist>
             </div>
 
             <div>
-              <label>Condition</label>
-              <select id="condition">
-                <option>Pre-owned</option>
-                <option>New with tags</option>
-                <option>New without tags</option>
-                <option>New with defects</option>
-              </select>
+              <label>Brand Link (optional)</label>
+              <input id="brandUrl" placeholder="https://www.ebay.ca/str/spottedclothing/BrandName/_i.html?store_cat=..." />
             </div>
 
             <div class="full">
-              <label>Key Features (one per line)</label>
-              <textarea id="features" placeholder="• Soft inner lining&#10;• Water-resistant shell&#10;• Reinforced palm"></textarea>
-              <div class="hint">Tip: Use short lines. This becomes a bullet list in the output.</div>
+              <label>Image 1 URL (required)</label>
+              <input id="img1" class="mono" placeholder="https://i.ebayimg.com/images/g/.../s-l1600.webp" />
+            </div>
+            <div class="full">
+              <label>Image 2 URL</label>
+              <input id="img2" class="mono" placeholder="https://i.ebayimg.com/images/g/.../s-l1600.webp" />
+            </div>
+            <div class="full">
+              <label>Image 3 URL</label>
+              <input id="img3" class="mono" placeholder="https://i.ebayimg.com/images/g/.../s-l1600.webp" />
             </div>
 
             <div class="full">
-              <label>Notes (optional)</label>
-              <textarea id="notes" placeholder="e.g., Please see photos for measurements and condition. Minor wear may be present."></textarea>
+              <label>Features (one per line — output as your “- …” lines)</label>
+              <textarea id="features" placeholder="- Soft Brushed Interior for Comfort & Warmth&#10;- Heavyweight Fleece is Suitable for Colder Conditions"></textarea>
             </div>
 
             <div class="full">
-              <label>Image URLs (up to 8, one per line)</label>
-              <textarea id="images" class="mono" placeholder="https://.../image1.jpg&#10;https://.../image2.jpg"></textarea>
-              <div class="hint">
-                Works best with direct image links (ending in .jpg / .png). These will be used in a pure-HTML gallery (no JS) for eBay safety.
-              </div>
+              <label>Fabric (one per line)</label>
+              <textarea id="fabric" placeholder="- 80% Cotton, 20% Polyester"></textarea>
             </div>
 
-            <div class="full">
-              <label>Quick inserts</label>
-              <div class="chips">
-                <div class="chip" data-insert="• Fast Shipping">Fast Shipping</div>
-                <div class="chip" data-insert="• Free Returns">Free Returns</div>
-                <div class="chip" data-insert="• Authentic & Inspected">Authentic</div>
-                <div class="chip" data-insert="• Limited Stock">Limited Stock</div>
-              </div>
+            <div class="hint full">
+              Image 4 is fixed automatically to: <span class="mono">https://i.ebayimg.com/images/g/nvoAAOSw-pJmV3bL/s-l1600.jpg</span>
             </div>
           </div>
         </div>
       </div>
 
       <!-- RIGHT: Output + Preview -->
-      <div class="split">
-        <div class="card">
-          <div class="card-h">
-            <h2>Generated eBay HTML (copy/paste into eBay HTML tab)</h2>
-            <div class="status" id="outSize">0 chars</div>
-          </div>
-          <div class="card-b">
-            <textarea id="output" class="mono" style="min-height:260px"></textarea>
-            <div class="hint">
-              eBay sometimes strips advanced tags. This template sticks to common safe HTML + inline CSS.
-            </div>
-          </div>
+      <div class="card">
+        <div class="card-h">
+          <h2>Generated HTML + Preview</h2>
+          <div class="status" id="outSize">0 chars</div>
         </div>
+        <div class="card-b">
+          <label>Output HTML (paste into eBay HTML tab)</label>
+          <textarea id="output" class="mono" style="min-height:240px"></textarea>
 
-        <div class="card">
-          <div class="card-h">
-            <h2>Live preview</h2>
-            <div class="status" id="previewStatus">Previewing</div>
-          </div>
-          <div class="card-b">
-            <iframe class="preview" id="preview" title="Preview"></iframe>
+          <div style="height:12px"></div>
+
+          <label>Live preview</label>
+          <iframe class="preview" id="preview" title="Preview"></iframe>
+
+          <div class="hint">
+            Output keeps your current template layout/sections. Only Title, Brand, Feature lines, Fabric lines, and Images (1–3 + fixed 4) are dynamic.
           </div>
         </div>
       </div>
@@ -302,19 +213,22 @@
   </div>
 
 <script>
-  const $ = (id) => document.getElementById(id);
+  const FIXED_IMG4 = "https://i.ebayimg.com/images/g/nvoAAOSw-pJmV3bL/s-l1600.jpg";
 
+  const $ = (id) => document.getElementById(id);
   const els = {
     title: $("title"),
-    brand: $("brand"),
-    condition: $("condition"),
+    brandName: $("brandName"),
+    brandUrl: $("brandUrl"),
+    img1: $("img1"),
+    img2: $("img2"),
+    img3: $("img3"),
     features: $("features"),
-    notes: $("notes"),
-    images: $("images"),
+    fabric: $("fabric"),
     output: $("output"),
     preview: $("preview"),
     status: $("status"),
-    outSize: $("outSize")
+    outSize: $("outSize"),
   };
 
   function esc(s){
@@ -326,198 +240,371 @@
       .replaceAll("'","&#39;");
   }
 
-  function linesToList(text){
+  function safeUrl(u){
+    const s = (u ?? "").trim();
+    if(!s) return "";
+    // very basic allowlist (avoid javascript:)
+    if(/^https?:\/\//i.test(s)) return s;
+    return "";
+  }
+
+  function linesToPs(text){
     const lines = (text || "")
       .split(/\r?\n/)
       .map(s => s.trim())
-      .filter(Boolean)
-      .map(s => s.replace(/^[-•\u2022]\s*/,""));
-    if(!lines.length) return "";
-    return "<ul>" + lines.map(li => `<li>${esc(li)}</li>`).join("") + "</ul>";
+      .filter(Boolean);
+
+    if(!lines.length) return `<p style="font-size: 10px;">- See photos for details</p>`;
+
+    // keep your original style: multiple <p style="font-size: 10px;">- ...</p>
+    return lines.map(line => {
+      // allow user to type with or without "- "
+      const cleaned = line.replace(/^[-•\u2022]\s*/,"");
+      return `<p style="font-size: 10px;">- ${esc(cleaned)}</p>`;
+    }).join("\n");
   }
 
-  function parseImages(text){
-    return (text || "")
-      .split(/\r?\n/)
-      .map(s => s.trim())
-      .filter(Boolean)
-      .slice(0,8);
+  function buildBrandHTML(){
+    const name = els.brandName.value.trim();
+    const url = safeUrl(els.brandUrl.value);
+    if(!name) return "";
+
+    if(url){
+      // clickable brand link in output (safe <a>)
+      return `<a href="${esc(url)}" target="_blank" style="text-decoration:none;"><b>${esc(name)}</b></a>`;
+    }
+    return `<b>${esc(name)}</b>`;
   }
 
-  function buildGallery(images){
-    // Pure HTML/CSS gallery using radio inputs (no JS in final output)
-    if(!images.length){
-      return `
-        <div class="sc-gallery sc-empty">
-          <div class="sc-empty-box">
-            <div class="sc-empty-title">Add image URLs</div>
-            <div class="sc-empty-sub">Your photos will appear here.</div>
+  function imgTag(url){
+    const u = safeUrl(url);
+    return u ? u : "";
+  }
+
+  function buildTemplate(){
+    const title = els.title.value.trim() || "YOUR LISTING TITLE HERE";
+    const brandHTML = buildBrandHTML();
+
+    const i1 = imgTag(els.img1.value);
+    const i2 = imgTag(els.img2.value);
+    const i3 = imgTag(els.img3.value);
+    const i4 = FIXED_IMG4;
+
+    // If image is missing, keep it but show blank string so it doesn't break badly
+    const thumb1 = i1 || "";
+    const thumb2 = i2 || i1 || "";
+    const thumb3 = i3 || i1 || "";
+    const full1  = i1 || "";
+    const full2  = i2 || i1 || "";
+    const full3  = i3 || i1 || "";
+
+    const featuresHTML = linesToPs(els.features.value);
+    const fabricHTML = linesToPs(els.fabric.value);
+
+    // This keeps your current code structure/info.
+    return `
+<div id="inkfrog_crosspromo_top"></div>
+<link href="//open.inkfrog.com/templates/designer/styles/user/133904.css" rel="stylesheet" type="text/css">
+<meta charset="UTF-8">
+
+<style>
+th {border: solid;border-width: 1px;padding: 0px 10px;}
+td {border: solid;border-width: 1px;}
+tr {border: solid;}
+* {a
+padding: 0;margin: 0;outline: none;border: none;list-style: none;box-sizing: border-box;font-family: 'Montserrat', sans-serif;
+}
+.column1 {float: left;width: 45%;}
+.column2 {float: left;width: 55%;}
+.row1:after {content: "";display: table;clear: both;}
+table .dsc {font-size: 8px;}
+.navbar {background-color: black;display: flex;justify-content: center;}
+.navbar a{color: white;text-align:center;font-weight:bold;text-decoration: none;text-transform: uppercase;padding: 10px 50px;}
+.navbar a:hover {background-color: white;color:black;}
+p {font-size: 14px;line-height: 24px;color: #1e1e1e;}
+img {max-width: 100%;}
+.wrapper {margin: 0 auto;width: 90%;max-width: 1024px;}
+.clear {clear: both;}
+header, section, footer {width: 100%;float: left;}
+header {padding: 0px 0;background: white;text-align: center;}
+header a {display: inline-block;}
+.gif {display: none;}
+.title {padding: 15px 0;background: #f3f3f3;}
+.title h1 {text-align: center;font-size: 22px;font-weight: 400;color: #1e1e1e;}
+.template_content {padding-top: 30px;}
+.image_gallery {width: 50%;background: #FFF;text-align: center;float: left;}
+.container {width: 100%;position: relative;margin:0 auto;}
+.thumbnails {text-align: center;list-style: none;font-size: 0;}
+.thumbnails li {margin: 15px 15px 0 0;width: 90px;height: 90px;background: #fff;display: inline-block;text-align: center;vertical-align: middle;float: left;}
+.thumbnails input[name="select"] {display: none;}
+.thumbnails .item-hugger {padding: 5px;width: 100%;height: 100%;position: relative;display: flex;flex-direction: column;justify-content: center;align-items: center;border: none;transition: all 150ms ease-in-out;}
+.thumbnails label {position: absolute;top: 0;left: 0;right: 0;bottom: 0;cursor: pointer;}
+.thumbnails .gallery_content {max-width: 540px;width: 100%;height: 500px;background: #fff;border: none;transition: all 150ms linear;display: flex;flex-direction: column;justify-content: center;align-items: center;overflow: hidden;opacity: 0;position: absolute;top: 0;left: 50%;transform: translateX(-50%);}
+.thumbnails input[name="select"]:checked + .item-hugger {border-color: #a2a2a2;}
+.thumbnails input[name="select"]:checked ~ .gallery_content {opacity: 1;}
+.white-box {height: 500px;overflow: hidden;}
+.template_right {width: 48%;float: right;}
+.description h2 {margin-bottom: 10px;padding-bottom: 5px;font-weight: 400;font-size: 22px;color: black;border-bottom: 2px solid black;display: inline-block;}
+.description ul {margin-bottom: 10px;}
+.description ul li {list-style-type: disc;list-style-position: inside;font-size: 14px;line-height: 24px;font-weight: normal;color: #1e1e1e;}
+.accordion {margin: 20px 0 30px 0;}
+.tab {position: relative;margin-bottom: 1px;width: 100%;overflow: hidden;}
+.accordion input {position: absolute;opacity: 0;z-index: -1;}
+.accordion label {position: relative;display: block;padding: 0 0 0 1em;background: black;font-size: 18px;color: #FFF;line-height: 45px;cursor: pointer;}
+.tab-content {max-height: 0;overflow-y: auto;transition: max-height .35s;}
+.accordion input:checked ~ .tab-content {padding: 15px 0;max-height: 300px;}
+.accordion label::after {width: 2em;position: absolute;right: 0;top: 0;bottom: 0;font-size: 30px;line-height: 45px;display: block;text-align: center;transition: all .35s;}
+.accordion input[type=radio] + label::after {content: "+";}
+.accordion input[type=radio]:checked + label::after {content: "-";}
+.common_content {padding: 30px 0;text-align: center;}
+.common_content h2 {margin-bottom: 20px;padding-bottom: 5px;font-weight: 400;font-size: 24px;color: #1e1e1e;border-bottom: 2px solid #1e1e1e;display: inline-block;}
+.common_content p {font-size: 15px;}
+.grey {background: #f3f3f3;}
+footer {padding: 20px 0;background: #1e1e1e;}
+footer p {line-height: 30px;font-weight: 300;color: #FFF;float: left;}
+footer img {float: right;}
+@media only screen and (max-width: 840px) {
+  .store_features {text-align: center;}
+  .store_features ul {display: none;}
+  .gif {display: inline-block;}
+  .image_gallery,.template_right {width: 100%;}
+  .image_gallery {margin-bottom: 20px;}
+  .thumbnails li,footer p,footer img {float: none;}
+  .thumbnails .gallery_content,.white-box {height: 400px;}
+  footer {text-align: center;}
+}
+</style>
+
+<main>
+<header style="font-family: Arial; font-size: 14pt;">
+  <div style="padding: 30px; background-color: black;">
+    <a class="logo" href="https://www.ebay.ca/str/spottedclothing" target="_blank" style="text-decoration: none;">
+      <h2 style="color: #ffffff;">Spotted Clothing</h2>
+    </a>
+  </div>
+
+  <div class="navbar">
+    <ul>
+      <a href="https://www.ebay.ca/str/spottedclothing/Mens/_i.html?store_cat=71882419013" target="_blank">Men's</a>
+      <a href="https://www.ebay.ca/str/spottedclothing/Womans/_i.html?store_cat=71882469013" target="_blank">Women's</a>
+      <a href="https://www.ebay.ca/str/spottedclothing/Kids/_i.html?store_cat=71882606013" target="_blank">Kid's</a>
+      <a href="https://www.ebay.ca/str/spottedclothing/Harley-Davidson/_i.html?store_cat=71882540013" target="_blank">Fox Racing</a>
+    </ul>
+  </div>
+</header>
+
+<section class="title">
+  <div class="wrapper">
+    <h1><b>${esc(title)}</b></h1>
+    <div class="clear"></div>
+  </div>
+</section>
+
+<section class="template_content" style="font-family: Arial; font-size: 14pt;">
+  <div class="wrapper">
+
+    <div class="image_gallery" style="font-family: Arial; font-size: 14pt;">
+      <div class="container">
+        <div class="white-box"></div>
+
+        <ul class="thumbnails">
+          <li>
+            <input type="radio" name="select" id="image1" checked="">
+            <div class="item-hugger">
+              <img class="thumb-image" src="${esc(thumb1)}" height="90px">
+              <label for="image1"></label>
+            </div>
+            <div class="gallery_content">
+              <img src="${esc(full1)}">
+            </div>
+          </li>
+
+          <li class="is-active">
+            <input type="radio" name="select" id="image2">
+            <div class="item-hugger">
+              <img class="thumb-image" src="${esc(thumb2)}" height="90px">
+              <label for="image2"></label>
+            </div>
+            <div class="gallery_content">
+              <img src="${esc(full2)}">
+            </div>
+          </li>
+
+          <li>
+            <input type="radio" name="select" id="image3">
+            <div class="item-hugger">
+              <img class="thumb-image" src="${esc(thumb3)}" height="90px">
+              <label for="image3"></label>
+            </div>
+            <div class="gallery_content">
+              <img src="${esc(full3)}">
+            </div>
+          </li>
+
+          <li>
+            <input type="radio" name="select" id="image4">
+            <div class="item-hugger">
+              <img class="thumb-image" src="${esc(i4)}" height="90px">
+              <label for="image4"></label>
+            </div>
+            <div class="gallery_content">
+              <img src="${esc(i4)}">
+            </div>
+          </li>
+        </ul>
+
+      </div>
+    </div>
+
+    <div class="template_right">
+      <div class="description">
+        <div vocab="https://schema.org/" typeof="Product">
+          <span property="description"></span>
+        </div>
+
+        ${brandHTML ? `<h3><strong>Brand:</strong> ${brandHTML}</h3><br>` : ""}
+
+        <h3><strong>Features:</strong></h3>
+        ${featuresHTML}
+        <br>
+
+        <h3><strong>Fabric:</strong></h3>
+        ${fabricHTML}
+
+        <!--START-->
+        <div class="accordion">
+          <div class="tab blue">
+            <input id="tab-four" type="radio" name="tabs2" checked="">
+            <label for="tab-four"><strong>MEASUREMENTS</strong></label>
+            <div class="tab-content">
+              <table>
+                <tbody>
+                  <tr>
+                    <th style="border-width: 3px; padding: 0px 10px; text-align:left;">Size</th>
+                    <th style="border-width: 3px;"><br></th>
+                  </tr>
+                  <tr>
+                    <td style="font-weight: bold; border-width: 3px; padding: 0px 10px; text-align:left;">Chest Width (Pit to Pit)</td>
+                    <th>"</th>
+                  </tr>
+                  <tr>
+                    <td style="font-weight: bold; border-width: 3px; padding: 0px 10px; text-align:left;">Body Length</td>
+                    <th>"</th>
+                  </tr>
+                </tbody>
+              </table>
+              <br>*Measurements may vary by 0.5" to 1". <br>Please take this into consideration when picking your size.
+            </div>
+          </div>
+
+          <div class="tab blue">
+            <input id="tab-five" type="radio" name="tabs2">
+            <label for="tab-five"><strong>SHIPPING</strong></label>
+            <div class="tab-content">
+              <table>
+                <tbody>
+                  <tr>
+                    <th style="border-width: 3px; padding: 0px 10px; text-align:left;">Country</th>
+                    <th style="border-width: 3px;">Carrier</th>
+                    <th style="border-width: 3px;">Delivery Time (In Business Days)</th>
+                  </tr>
+                  <tr>
+                    <td style="padding: 0px 10px; text-align: left;"><strong>United States</strong></td>
+                    <th style="border-width: 1px;">USPS</th>
+                    <th style="border-width: 1px;">4-8</th>
+                  </tr>
+                  <tr>
+                    <td style="padding: 0px 10px; text-align: left;"><strong>Canada</strong></td>
+                    <th style="border-width: 1px;">Canada Post</th>
+                    <th style="border-width: 1px;">4-12</th>
+                  </tr>
+                  <tr>
+                    <td style="padding: 0px 10px; text-align: left;"><strong>United Kingdom</strong></td>
+                    <th style="border-width: 1px;">APC/PostNL</th>
+                    <th style="border-width: 1px;">9-21</th>
+                  </tr>
+                  <tr>
+                    <td style="padding: 0px 10px; text-align: left;"><strong>Europe</strong></td>
+                    <th style="border-width: 1px;">APC/PostNL</th>
+                    <th style="border-width: 1px;">9-21</th>
+                  </tr>
+                  <tr>
+                    <td style="padding: 0px 10px; text-align: left;"><strong>Worldwide</strong></td>
+                    <th style="border-width: 1px;">APC/PostNL</th>
+                    <th style="border-width: 1px;">10-30</th>
+                  </tr>
+                </tbody>
+              </table>
+              <span style="color: rgb(30, 30, 30); font-size: 14px;"><br>(All Items Are Fully Tracked, Excludes Canada Post Letter Mail)&nbsp;</span>
+            </div>
+          </div>
+
+          <div class="tab blue">
+            <input id="tab-six" type="radio" name="tabs2">
+            <label for="tab-six"><strong>RETURNS &amp; DISCLAIMER</strong></label>
+            <div class="tab-content">
+              <p><strong>RETURN POLICY:</strong></p>
+              <p>Spotted Clothing&nbsp;will gladly exchange or refund items within 30 days of purchase. Items must be in their original state: unwashed, unworn, unaltered, and must have all tags attached. Please note: Buyers are responsible to pay for return shipping charges. Spotted Clothing will only pay for return shipping charges if the item was not the same item as the listing.</p>
+              <br>
+              <p>Spotted Clothing&nbsp;items may be returned or exchanged within 30 days after receiving the package. All returned items will be refunded in the original form of payment.</p>
+              <br>
+              <p><strong>If You Are Shipping Your Return:</strong></p>
+              <p>Please pack and seal your return securely using an insured carrier service. Your shipment must be sent prepaid. We do not accept C.O.D. deliveries. Please message Spotted Clothing the tracking number via email. Once item the item is received, a refund will be issued.&nbsp;</p>
+              <br>
+              <p><strong>Send Your Package To:</strong><br>Spotted Clothing</p>
+              <p>570 Alden Road #5</p>
+              <p>Markham</p>
+              <p>ON, L3R 8N5</p>
+              <p>Canada</p>
+              <br>
+
+              <strong style="color: rgb(30, 30, 30);">DISCLAIMER:</strong><br>
+              <p class="dsc">Please note that Spotted Clothing is not responsible for duty charges that may be incurred on international orders&nbsp;&nbsp;</p>
+              <p class="dsc">Spotted Clothing accepts exchanges and returns but the buyer pays return shipping </p>
+              <p class="dsc">*USPS&nbsp;International Customs may cause a delay in receiving your order&nbsp;&nbsp;</p>
+              <p class="dsc">All Orders will be shipped out in a maximum of 1 business day </p>
+              <p class="dsc">Colour may vary due to lighting </p>
+              <!--END-->
+            </div>
           </div>
         </div>
-      `;
-    }
-
-    const radios = images.map((url, i) => {
-      const id = `sc_img_${i+1}`;
-      const checked = i===0 ? " checked" : "";
-      return `
-        <li class="sc-thumb">
-          <input type="radio" name="sc_select" id="${id}"${checked}>
-          <label for="${id}">
-            <img src="${esc(url)}" alt="Thumbnail ${i+1}">
-          </label>
-          <div class="sc-stage">
-            <img src="${esc(url)}" alt="Image ${i+1}">
-          </div>
-        </li>
-      `;
-    }).join("");
-
-    return `
-      <div class="sc-gallery">
-        <ul class="sc-thumbs">
-          ${radios}
-        </ul>
       </div>
-    `;
-  }
-
-  function buildHTML(){
-    const title = els.title.value.trim() || "Listing Title";
-    const brand = els.brand.value.trim();
-    const condition = els.condition.value.trim();
-    const features = linesToList(els.features.value);
-    const notesRaw = els.notes.value.trim();
-    const notes = notesRaw ? `<p class="sc-note">${esc(notesRaw)}</p>` : "";
-    const images = parseImages(els.images.value);
-
-    const brandLine = brand ? `<div class="sc-pill"><strong>Brand:</strong> ${esc(brand)}</div>` : "";
-    const condLine = condition ? `<div class="sc-pill"><strong>Condition:</strong> ${esc(condition)}</div>` : "";
-
-    const gallery = buildGallery(images);
-
-    // Output HTML: keep it eBay-friendly (inline CSS + basic tags)
-    return `<!-- Spotted Clothing eBay Template (V2) -->
-<div class="sc-wrap">
-  <style>
-    .sc-wrap{font-family:Arial,Helvetica,sans-serif;color:#111;max-width:1000px;margin:0 auto;line-height:1.45}
-    .sc-top{background:#000;color:#fff;padding:18px 16px;text-align:center}
-    .sc-top a{color:#fff;text-decoration:none}
-    .sc-nav{background:#111;text-align:center;padding:10px}
-    .sc-nav a{display:inline-block;color:#fff;text-decoration:none;font-weight:bold;text-transform:uppercase;padding:8px 16px}
-    .sc-nav a:hover{background:#fff;color:#000}
-    .sc-title{background:#f4f4f4;padding:14px 16px;text-align:center}
-    .sc-title h1{margin:0;font-size:20px;font-weight:700}
-    .sc-main{padding:16px}
-    .sc-grid{width:100%}
-    .sc-col{vertical-align:top}
-    .sc-left{width:52%;padding-right:10px}
-    .sc-right{width:48%;padding-left:10px}
-    .sc-badges{margin:10px 0 14px 0}
-    .sc-pill{display:inline-block;background:#f1f1f1;border:1px solid #ddd;border-radius:999px;padding:6px 10px;margin:0 6px 6px 0;font-size:12px}
-    .sc-h2{margin:0 0 10px 0;padding:0 0 6px 0;border-bottom:2px solid #000;font-size:18px}
-    .sc-note{background:#fafafa;border:1px solid #e6e6e6;padding:10px;border-radius:8px}
-    .sc-foot{background:#111;color:#fff;padding:14px 16px;margin-top:18px;font-size:12px;text-align:center}
-    /* Gallery (no JS) */
-    .sc-gallery{background:#fff;border:1px solid #eaeaea;border-radius:10px;padding:10px}
-    .sc-thumbs{list-style:none;margin:0;padding:0}
-    .sc-thumb{position:relative;display:inline-block;width:92px;height:92px;margin:8px 8px 0 0;vertical-align:top}
-    .sc-thumb input{display:none}
-    .sc-thumb label{display:block;width:92px;height:92px;border:1px solid #ddd;border-radius:10px;overflow:hidden;cursor:pointer}
-    .sc-thumb label img{width:100%;height:100%;object-fit:cover}
-    .sc-stage{position:relative;display:none;margin-top:12px;border:1px solid #eee;border-radius:10px;overflow:hidden}
-    .sc-stage img{width:100%;height:auto;display:block}
-    .sc-thumb input:checked ~ .sc-stage{display:block}
-    .sc-empty{padding:26px;text-align:center}
-    .sc-empty-box{border:1px dashed #bbb;border-radius:10px;padding:18px}
-    .sc-empty-title{font-weight:bold;margin-bottom:6px}
-    .sc-empty-sub{color:#555;font-size:12px}
-    /* Mobile */
-    @media(max-width:860px){
-      .sc-left,.sc-right{display:block;width:100%;padding:0}
-      .sc-thumb{width:78px;height:78px}
-      .sc-thumb label{width:78px;height:78px}
-    }
-  </style>
-
-  <div class="sc-top">
-    <a href="https://www.ebay.ca/str/spottedclothing" target="_blank"><h2 style="margin:0">Spotted Clothing</h2></a>
-  </div>
-
-  <div class="sc-nav">
-    <a href="https://www.ebay.ca/str/spottedclothing/Mens/_i.html?store_cat=71882419013" target="_blank">Men's</a>
-    <a href="https://www.ebay.ca/str/spottedclothing/Womans/_i.html?store_cat=71882469013" target="_blank">Women's</a>
-    <a href="https://www.ebay.ca/str/spottedclothing/Kids/_i.html?store_cat=71882606013" target="_blank">Kid's</a>
-  </div>
-
-  <div class="sc-title">
-    <h1>${esc(title)}</h1>
-  </div>
-
-  <div class="sc-main">
-    <div class="sc-badges">
-      ${brandLine}
-      ${condLine}
     </div>
 
-    <table class="sc-grid" cellpadding="0" cellspacing="0" border="0">
-      <tr>
-        <td class="sc-col sc-left">
-          ${gallery}
-        </td>
-        <td class="sc-col sc-right">
-          <h3 class="sc-h2">Details</h3>
-          ${features || "<p>See photos and item specifics for full details.</p>"}
-          ${notes}
-          <h3 class="sc-h2" style="margin-top:14px">Shipping & Returns</h3>
-          <ul>
-            <li>Fast handling — ships quickly after payment</li>
-            <li>Carefully packaged for safe delivery</li>
-            <li>Returns accepted (see listing policy)</li>
-          </ul>
-        </td>
-      </tr>
-    </table>
-
-    <div class="sc-foot">
-      Thank you for shopping with Spotted Clothing.
-    </div>
   </div>
-</div>`;
+</section>
+</main>
+
+<div id="inkfrog_crosspromo_bottom"></div>
+<div id="inkfrog_credit" style="margin-bottom:25px;width:100%;text-align:center;">
+  <div class="inkfrog_promo" style="margin-top:40px !important; ">
+    &nbsp;<img src="https://hit.inkfrog.com/t/hit.gif">
+  </div>
+</div>
+`.trim();
   }
 
   function refresh(){
-    const html = buildHTML();
+    const html = buildTemplate();
     els.output.value = html;
     els.outSize.textContent = `${html.length.toLocaleString()} chars`;
-    // live preview via srcdoc
     els.preview.srcdoc = html;
     els.status.innerHTML = `<span class="ok">Updated</span>`;
     setTimeout(()=>{ els.status.textContent = "Ready"; }, 600);
   }
 
-  // Events
-  ["title","brand","condition","features","notes","images"].forEach(id=>{
+  ["title","brandName","brandUrl","img1","img2","img3","features","fabric"].forEach(id=>{
     $(id).addEventListener("input", refresh);
     $(id).addEventListener("change", refresh);
-  });
-
-  document.querySelectorAll(".chip").forEach(chip=>{
-    chip.addEventListener("click", ()=>{
-      const ins = chip.getAttribute("data-insert") || "";
-      const current = els.features.value.trim();
-      els.features.value = (current ? current + "\n" : "") + ins;
-      refresh();
-    });
   });
 
   $("btnCopy").addEventListener("click", async ()=>{
     try{
       await navigator.clipboard.writeText(els.output.value);
-      $("status").innerHTML = `<span class="ok">Copied ✅</span>`;
-      setTimeout(()=>{ $("status").textContent = "Ready"; }, 800);
+      els.status.innerHTML = `<span class="ok">Copied ✅</span>`;
+      setTimeout(()=>{ els.status.textContent = "Ready"; }, 800);
     }catch(e){
-      $("status").innerHTML = `<span class="bad">Copy blocked — select & copy manually</span>`;
+      els.status.innerHTML = `<span class="bad">Copy blocked — copy manually</span>`;
     }
   });
 
@@ -533,15 +620,16 @@
 
   $("btnReset").addEventListener("click", ()=>{
     els.title.value = "";
-    els.brand.value = "";
-    els.condition.value = "Pre-owned";
+    els.brandName.value = "";
+    els.brandUrl.value = "";
+    els.img1.value = "";
+    els.img2.value = "";
+    els.img3.value = "";
     els.features.value = "";
-    els.notes.value = "";
-    els.images.value = "";
+    els.fabric.value = "";
     refresh();
   });
 
-  // Initial render
   refresh();
 </script>
 </body>
